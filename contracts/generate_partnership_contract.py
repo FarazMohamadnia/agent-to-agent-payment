@@ -227,7 +227,6 @@ HTML_DOC = f"""<!DOCTYPE html>
 و با رعایت قواعد عمومی عقود و اصل آزادی اراده طرفین
 </p>
 <p class="tracking">کد رهگیری قرارداد: {TRACKING_CODE}</p>
-<p class="badge">نسخه قابل امضا</p>
 <hr class="line"/>
 
 <h2>ماده {N["m1"]} — طرفین قرارداد</h2>
