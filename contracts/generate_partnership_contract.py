@@ -99,19 +99,31 @@ HTML_DOC = f"""<!DOCTYPE html>
 <meta charset="utf-8"/>
 <title>قرارداد مشارکت مدنی بنیاد خرد و شریک دوم</title>
 <style>
+  @font-face {{
+    font-family: "Vazirmatn";
+    src: url("fonts/Vazirmatn-Regular.ttf");
+    font-weight: 400;
+    font-style: normal;
+  }}
+  @font-face {{
+    font-family: "Vazirmatn";
+    src: url("fonts/Vazirmatn-Bold.ttf");
+    font-weight: 700;
+    font-style: normal;
+  }}
   @page {{
     size: A4;
     margin: 1.6cm 1.5cm 2.1cm 1.5cm;
     @bottom-center {{
       content: "کد رهگیری: {TRACKING_CODE}  |  صفحه " counter(page) " از " counter(pages) "  |  محرمانه — صرفاً برای طرفین";
-      font-family: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+      font-family: "Vazirmatn", "Noto Sans Arabic", sans-serif;
       font-size: 8pt;
       color: #5a5a5a;
     }}
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "DejaVu Sans", serif;
+    font-family: "Vazirmatn", "Noto Sans Arabic", "DejaVu Sans", sans-serif;
     font-size: 10.2pt;
     line-height: 1.85;
     color: #111;
@@ -120,7 +132,8 @@ HTML_DOC = f"""<!DOCTYPE html>
   }}
   .n {{
     unicode-bidi: isolate;
-    display: inline;
+    direction: ltr;
+    display: inline-block;
   }}
   .bismillah {{
     text-align: center;
@@ -608,7 +621,7 @@ HTML_DOC = f"""<!DOCTYPE html>
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     REPO_DIR.mkdir(parents=True, exist_ok=True)
-    html = HTML(string=HTML_DOC, base_url=".")
+    html = HTML(string=HTML_DOC, base_url=str(REPO_DIR))
     targets = [
         OUTPUT_DIR / OUTPUT_NAME,
         OUTPUT_DIR / OUTPUT_NAME_FRESH,
