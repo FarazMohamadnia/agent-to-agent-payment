@@ -10,6 +10,7 @@ from weasyprint import HTML
 
 TRACKING_CODE = "KH-FARAZ-1404-9708AF06D5FF"
 OUTPUT_NAME = "Gharardad-Mosharekat-Kherad-Faraz-Mohammadnia.pdf"
+OUTPUT_NAME_FRESH = "Gharardad-Mosharekat-Final.pdf"
 OUTPUT_DIR = Path("/opt/cursor/artifacts")
 REPO_DIR = Path("/agent/repos/agent-to-agent-payment/contracts")
 
@@ -563,10 +564,6 @@ HTML_DOC = f"""<!DOCTYPE html>
 
 <hr class="line"/>
 <h2>محل امضا و اثر انگشت / مهر طرفین</h2>
-<p class="note">
-شریک اول اقرار می‌کند این سند بدون امضای مدیرعامل و نفر اصلی (رئیس هیئت‌مدیره / صاحب امضای اساسنامه‌ای)
-و مهر بنیاد کامل نیست و پس از تکمیل امضاها برای شریک اول لازم‌الاتباع است.
-</p>
 
 <div class="sign-grid">
   <div class="sign-box">
@@ -599,12 +596,8 @@ HTML_DOC = f"""<!DOCTYPE html>
   </div>
 </div>
 
-<p class="note">
-پیوست پیشنهادی {N["m5"]} (خلاصه): سند واگذاری جزئی سهم شریک دوم باید شامل نام پذیرنده، درصد واگذارشده،
-کد رهگیری قرارداد مادر، تاریخ، تعهد به محرمانگی، و امضای شریک دوم و پذیرنده باشد و رونوشت به شریک اول اعلام شود.
-</p>
 <p class="end">
-پایان متن قرارداد — کد رهگیری {TRACKING_CODE} — هرگونه جعل یا الحاق بدون توافق کتبی فاقد اعتبار است.
+پایان متن قرارداد — کد رهگیری {TRACKING_CODE}
 </p>
 
 </body>
@@ -616,7 +609,13 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     REPO_DIR.mkdir(parents=True, exist_ok=True)
     html = HTML(string=HTML_DOC, base_url=".")
-    for path in (OUTPUT_DIR / OUTPUT_NAME, REPO_DIR / OUTPUT_NAME):
+    targets = [
+        OUTPUT_DIR / OUTPUT_NAME,
+        OUTPUT_DIR / OUTPUT_NAME_FRESH,
+        REPO_DIR / OUTPUT_NAME,
+        REPO_DIR / OUTPUT_NAME_FRESH,
+    ]
+    for path in targets:
         html.write_pdf(target=str(path))
         print(f"Generated: {path} ({path.stat().st_size} bytes)")
     print(f"Tracking: {TRACKING_CODE}")
